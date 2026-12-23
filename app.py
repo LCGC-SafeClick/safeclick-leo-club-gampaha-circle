@@ -7,21 +7,22 @@ st.set_page_config(page_title="SAFE CLICK", page_icon="🛡️", layout="wide")
 
 st.markdown("""
 <style>
-.main{background-color:#f4f8ff;}
 .hero{background:linear-gradient(135deg,#0f2a5c,#0077b6,#00b4d8);
 padding:35px 25px;border-radius:24px;color:white;margin-bottom:20px;}
-.card{background:white;padding:20px;border-radius:18px;
+.hero h1,.hero h2,.hero p{color:white !important;}
+.card,.rule-card,.step-card{background:#e0f2fe;color:#111827;padding:20px;border-radius:18px;
 box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:16px;}
-.rule-card{background:white;padding:12px;border-radius:14px;
-box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:12px;height:145px;overflow:hidden;}
-.warn-card{background:#fff1f2;padding:14px;border-radius:14px;
+.rule-card{padding:12px;border-radius:14px;height:145px;overflow:hidden;}
+.step-card{padding:22px;text-align:center;}
+.warn-card{background:#ffe4e6;color:#111827;padding:14px;border-radius:14px;
 border-left:5px solid #e11d48;margin-bottom:12px;}
 .warn-card h3{font-size:19px;margin:0 0 8px 0;}
 .warn-card p{margin:6px 0;font-size:15px;}
-.good-card{background:#ecfdf5;padding:16px;border-radius:16px;
+.good-card{background:#d1fae5;color:#111827;padding:16px;border-radius:16px;
 border-left:6px solid #059669;margin-bottom:16px;}
-.step-card{background:white;padding:22px;border-radius:18px;text-align:center;
-box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:16px;}
+.card h2,.card h3,.card p,.rule-card b,.rule-card small,
+.step-card h1,.step-card h3,.step-card p,
+.warn-card h3,.warn-card p,.good-card h3,.good-card p{color:#111827 !important;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -91,7 +92,7 @@ else:
 if page=="🏠 Home":
     hero_text,hero_img=st.columns([2,1])
     with hero_text:
-        st.markdown('<div class="hero"><h1 style="color:white;font-size:46px;">🛡️ SAFE CLICK</h1><h2 style="color:white;">Stop. Check. Then Click.</h2><p style="font-size:17px;">Scams in Sri Lanka target your money through Facebook, WhatsApp, TikTok, SMS and bank calls. Learn the tricks before you lose money.</p></div>',unsafe_allow_html=True)
+        st.markdown('<div class="hero"><h1 style="font-size:46px;">🛡️ SAFE CLICK</h1><h2>Stop. Check. Then Click.</h2><p style="font-size:17px;">Scams in Sri Lanka target your money through Facebook, WhatsApp, TikTok, SMS and bank calls. Learn the tricks before you lose money.</p></div>',unsafe_allow_html=True)
     with hero_img: st.image(IMAGES["home"],use_container_width=True)
     c1,c2,c3=st.columns(3)
     with c1: st.markdown('<div class="step-card"><h1>⏸️</h1><h3>1. STOP</h3><p>Urgent message? Wait 5 minutes. Scammers want you to hurry.</p></div>',unsafe_allow_html=True)
@@ -125,7 +126,7 @@ elif page=="⚠️ What People Get Wrong":
     chart_res=res.sort_values("Correct %",ascending=False)
     fig=px.bar(chart_res,x="Correct %",y="Question",orientation="h",text="Correct %",color="Correct %",color_continuous_scale="RdYlGn",range_x=[0,100])
     fig.update_traces(texttemplate="%{text}% safe",textposition="outside")
-    fig.update_layout(coloraxis_showscale=False,xaxis_title="% who chose safest answer",yaxis_title="")
+    fig.update_layout(coloraxis_showscale=False,xaxis_title="% who chose safest answer",yaxis_title="",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig,use_container_width=True)
     st.subheader("What were the 8 situations?")
     for q in questions:
